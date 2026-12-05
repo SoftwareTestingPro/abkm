@@ -320,9 +320,13 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
       body: Stack(
         children: [
           _buildPageBackground(),
-          SingleChildScrollView(
-            padding: const EdgeInsets.only(top: 100, left: 24.0, right: 24.0, bottom: 24.0),
-            child: Column(
+          SafeArea(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 16.0),
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 680),
+                  child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 _buildEventHeader(),
@@ -340,6 +344,9 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
                 ],
                 const SizedBox(height: 100),
               ],
+            ),
+                ),
+              ),
             ),
           ),
           if (_isLoading)

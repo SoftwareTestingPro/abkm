@@ -1495,8 +1495,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
           SafeArea(
             child: SingleChildScrollView(
               controller: _scrollController,
-              padding: const EdgeInsets.symmetric(horizontal: 24),
-              child: Column(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 600),
+                  child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
             Center(
@@ -1588,9 +1591,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     children: [
                       const Icon(Icons.email_outlined, size: 16, color: Colors.grey),
                       const SizedBox(width: 8),
-                      Text(
-                        _email!,
-                        style: GoogleFonts.inter(color: Colors.grey[700], fontWeight: FontWeight.w500, fontSize: 13),
+                      Flexible(
+                        child: Text(
+                          _email!,
+                          overflow: TextOverflow.ellipsis,
+                          style: GoogleFonts.inter(color: Colors.grey[700], fontWeight: FontWeight.w500, fontSize: 13),
+                        ),
                       ),
                     ],
                   ),
@@ -1932,8 +1938,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                     elevation: ((!_hasExistingProfile || _isEditUnlocked) && _hasProfileChanged()) ? 2 : 0,
                   ),
-                  child: Text(widget.isEditMode ? 'Update Profile' : 'Save Profile', 
-                    style: GoogleFonts.inter(fontSize: 18, fontWeight: FontWeight.bold)),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(widget.isEditMode ? 'Update Profile' : 'Save Profile', 
+                      style: GoogleFonts.inter(fontSize: 18, fontWeight: FontWeight.bold)),
+                  ),
                 ),
               ),
             ],
@@ -1961,12 +1970,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             side: BorderSide(color: isEnabled ? Colors.red : Colors.grey[200]!),
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                           ),
-                          child: Text('Delete Profile', 
-                            style: GoogleFonts.inter(
-                              fontSize: 18, 
-                              fontWeight: FontWeight.bold, 
-                              color: isEnabled ? Colors.red : Colors.grey[500],
-                            )),
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text('Delete Profile', 
+                              style: GoogleFonts.inter(
+                                fontSize: 18, 
+                                fontWeight: FontWeight.bold, 
+                                color: isEnabled ? Colors.red : Colors.grey[500],
+                              )),
+                          ),
                         ),
                       ),
                     );
@@ -2034,6 +2046,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
             const SizedBox(height: 24),
               ],
             ),
+                ),
+              ),
           ),
         ),
         if (_isLoading)

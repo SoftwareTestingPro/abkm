@@ -67,7 +67,8 @@ class _SplashScreenState extends State<SplashScreen> {
       body: Stack(
         children: [
           _buildBackground(),
-          Center(
+          SafeArea(
+            child: Center(
             child: SingleChildScrollView(
               padding: const EdgeInsets.all(24.0),
               child: Container(
@@ -140,6 +141,7 @@ class _SplashScreenState extends State<SplashScreen> {
                 ),
               ),
             ),
+          ),
           ),
         ],
       ),

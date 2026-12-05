@@ -853,7 +853,9 @@ class _ActivityScreenState extends State<ActivityScreen> with AutomaticKeepAlive
       body: Stack(
         children: [
           _buildPageBackground(),
-          _isLoading
+          SafeArea(
+            bottom: false,
+            child: _isLoading
               ? ListView.builder(
                   padding: EdgeInsets.only(top: topPadding + 10, left: 16, right: 16),
                   itemCount: 5,
@@ -912,6 +914,7 @@ class _ActivityScreenState extends State<ActivityScreen> with AutomaticKeepAlive
                           ],
                         ),
                 ),
+          ),
         ],
       ),
     );

@@ -41,6 +41,16 @@ class MyApp extends StatelessWidget {
       title: '${AppConfig.appName} - Community Builder',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
+      builder: (context, child) {
+        final mediaQuery = MediaQuery.of(context);
+        final clampedScale = mediaQuery.textScaler.scale(1.0).clamp(0.85, 1.2);
+        return MediaQuery(
+          data: mediaQuery.copyWith(
+            textScaler: TextScaler.linear(clampedScale),
+          ),
+          child: child ?? const SizedBox.shrink(),
+        );
+      },
       home: const SplashScreen(),
       routes: {
         '/splash': (context) => const SplashScreen(),

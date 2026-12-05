@@ -1156,7 +1156,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       return Stack(
         children: [
           _buildPageBackground(),
-          RefreshIndicator(
+          SafeArea(
+            bottom: false,
+            child: RefreshIndicator(
             onRefresh: _loadEvents,
             color: Theme.of(context).colorScheme.primary,
             child: CustomScrollView(
@@ -1264,6 +1266,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 ),
               ],
             ),
+          ),
           ),
         ],
       );

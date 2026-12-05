@@ -44,12 +44,15 @@ class _PublicProfileScreenState extends State<PublicProfileScreen> {
           Navigator.pop(context, index);
         },
       ),
-      bottomNavigationBar: ABKMBottomNav(
-        currentIndex: 0,
-        userRole: _loggedInUserRole,
-        onTap: (index) {
-          Navigator.pop(context, index);
-        },
+      bottomNavigationBar: SafeArea(
+        top: false,
+        child: ABKMBottomNav(
+          currentIndex: 0,
+          userRole: _loggedInUserRole,
+          onTap: (index) {
+            Navigator.pop(context, index);
+          },
+        ),
       ),
     );
   }

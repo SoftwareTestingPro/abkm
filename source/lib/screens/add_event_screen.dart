@@ -405,10 +405,13 @@ class _AddEventScreenState extends State<AddEventScreen> {
           _buildPageBackground(),
           SafeArea(
             child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24.0),
-            child: Form(
-              key: _formKey,
-              child: Column(
+            padding: const EdgeInsets.all(20.0),
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 640),
+                child: Form(
+                  key: _formKey,
+                  child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   if (widget.isTabMode) ...[
@@ -582,6 +585,8 @@ class _AddEventScreenState extends State<AddEventScreen> {
               ],
             ),
           ),
+        ),
+      ),
         ),
       ),
     ],

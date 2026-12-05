@@ -105,8 +105,9 @@ class _PromotionManagementScreenState extends State<PromotionManagementScreen> {
       body: Stack(
         children: [
           _buildPageBackground(),
-          Column(
-            children: [
+          SafeArea(
+            child: Column(
+              children: [
               const SizedBox(height: 20),
               const SizedBox(height: 20),
               const SizedBox(height: 16),
@@ -118,6 +119,7 @@ class _PromotionManagementScreenState extends State<PromotionManagementScreen> {
                         : _buildEventsList(theme),
               ),
             ],
+          ),
           ),
         ],
       ),

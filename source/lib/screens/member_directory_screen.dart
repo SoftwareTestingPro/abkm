@@ -396,9 +396,12 @@ class _MemberDirectoryScreenState extends State<MemberDirectoryScreen> {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text(
-                              'Total: ${_filteredUsers.length} members',
-                              style: GoogleFonts.inter(fontWeight: FontWeight.w600, color: Colors.grey[700]),
+                            Flexible(
+                              child: Text(
+                                'Total: ${_filteredUsers.length} members',
+                                overflow: TextOverflow.ellipsis,
+                                style: GoogleFonts.inter(fontWeight: FontWeight.w600, color: Colors.grey[700]),
+                              ),
                             ),
                             if (_selectedFilters.values.any((s) => s.isNotEmpty))
                               TextButton(
